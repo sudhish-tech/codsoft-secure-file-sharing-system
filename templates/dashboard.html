@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+
+<h2>Secure File Sharing Dashboard</h2>
+
+<p>
+    Welcome, {{ session["username"] }}
+</p>
+
+<p>
+    Role: {{ session["role"] }}
+</p>
+
+<hr>
+
+<h3>Upload File</h3>
+
+<form
+    action="/upload"
+    method="POST"
+    enctype="multipart/form-data"
+>
+
+    <input
+        type="file"
+        name="file"
+        required
+    >
+
+    <button type="submit">
+        Upload
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Your Files</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+    <th>Filename</th>
+
+    {% if session["role"] == "admin" %}
+        <th>Owner</th>
+    {% endif %}
+
+    <th>Download</th>
+
+    <th>Temporary Link</th>
+
+</tr>
+
+{% for file in files %}
+
+<tr>
+
+    <td>
+        {{ file["filename"] }}
+    </td>
+
+    {% if session["role"] == "admin" %}
+
+    <td>
+        {{ file["username"] }}
+    </td>
+
+    {% endif %}
+
+    <td>
+
+        <a href="/download/{{ file['id'] }}">
+            Download
+        </a>
+
+    </td>
+
+    <td>
+
+        <a href="/generate-link/{{ file['id'] }}">
+            Generate Link
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/logout">
+    Logout
+</a>
+
+</body>
+
+</html>
